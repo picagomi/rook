@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>ROOK | 命を、最後まで活かす</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;700&family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    /* ─────────────────────────────
+       RESET & BASE
+    ───────────────────────────── */
+    *, *::before, *::after {
+      margin: 0; padding: 0;
+      box-sizing: border-box;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Serif JP', serif;
+      background: #faf7f2;
+      color: #1c1a15;
+      width: 375px;
+      margin: 0 auto;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─────────────────────────────
+       UTILITY
+    ───────────────────────────── */
+    .container { width: 327px; margin: 0 auto; }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .fade-in.visible  { opacity: 1; transform: translateY(0); }
+    .fade-in.delay-1  { transition-delay: 0.12s; }
+    .fade-in.delay-2  { transition-delay: 0.24s; }
+    .fade-in.delay-3  { transition-delay: 0.36s; }
+    .fade-in.delay-4  { transition-delay: 0.48s; }
+
+    .section-num {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.32em;
+      color: rgba(100,90,70,0.45);
+      margin-bottom: 16px;
+    }
+
+    /* ─────────────────────────────
+       ① HERO
+    ───────────────────────────── */
+    #hero {
+      position: relative;
+      width: 375px;
+      height: 100svh;
+      min-height: 700px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        160deg,
+        #2a3d1c 0%,
+        #3d5228 25%,
+        #1e2e12 55%,
+        #0e1a08 100%
+      );
+      transform: scale(1.06);
+      transition: transform 9s ease-out;
+    }
+    .hero-bg::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 60% 40%, rgba(139,105,20,0.35) 0%, transparent 60%),
+                  radial-gradient(ellipse at 20% 70%, rgba(45,74,38,0.4) 0%, transparent 50%);
+    }
+    #hero.loaded .hero-bg { transform: scale(1.0); }
+
+    /* 暖色系グラデーションオーバーレイ */
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        160deg,
+        rgba(80,55,20,0.45) 0%,
+        rgba(40,30,10,0.60) 55%,
+        rgba(20,18,8,0.72) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative; z-index: 2;
+      text-align: center;
+      padding: 0 24px; width: 100%;
+    }
+    .hero-label {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 10px; font-weight: 300;
+      letter-spacing: 0.32em;
+      color: rgba(255,240,200,0.55);
+      margin-bottom: 22px;
+      text-transform: uppercase;
+    }
+    #hero h1 {
+      font-size: 30px; font-weight: 700;
+      line-height: 1.72; letter-spacing: 0.04em;
+      color: #fdf5e0;
+      margin-bottom: 20px;
+    }
+    .hero-sub {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 14px; font-weight: 300;
+      letter-spacing: 0.18em;
+      color: rgba(253,245,224,0.72);
+      line-height: 1.9;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 34px; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column;
+      align-items: center; gap: 8px; z-index: 2;
+    }
+    .scroll-hint span {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 9px; letter-spacing: 0.28em;
+      color: rgba(253,245,224,0.42);
+    }
+    .scroll-line {
+      width: 1px; height: 38px;
+      background: linear-gradient(to bottom, rgba(253,245,224,0.5), transparent);
+      animation: scrollPulse 2.2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%,100% { opacity: 0.3; }
+      50%      { opacity: 1; }
+    }
+
+    /* ─────────────────────────────
+       ② PROBLEM — 山梨の現実
+    ───────────────────────────── */
+    #problem {
+      background: #f0ebe0;
+      padding-bottom: 88px;
+    }
+
+    .problem-image {
+      width: 375px; height: 300px;
+      overflow: hidden; position: relative;
+    }
+    .problem-image img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center 30%;
+      filter: brightness(0.78) contrast(1.08) saturate(0.8);
+    }
+    .problem-image::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 90px;
+      background: linear-gradient(to bottom, transparent, #f0ebe0);
+    }
+
+    .problem-text { padding-top: 40px; }
+
+    #problem h2 {
+      font-size: 22px; font-weight: 700;
+      line-height: 1.65; letter-spacing: 0.05em;
+      color: #1c1a15;
+      margin-bottom: 20px;
+    }
+    #problem p {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 14px; font-weight: 400;
+      line-height: 2.0; color: rgba(28,26,21,0.72);
+    }
+
+    /* 山梨データカード */
+    .yamanashi-data {
+      margin-top: 36px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .data-card {
+      background: #fff;
+      border-radius: 8px;
+      padding: 16px 18px;
+      border-left: 3px solid #8b6914;
+      box-shadow: 0 2px 12px rgba(100,80,20,0.08);
+    }
+    .data-card .data-num {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 22px; font-weight: 700;
+      color: #8b6914;
+      letter-spacing: -0.01em;
+      margin-bottom: 4px;
+    }
+    .data-card .data-label {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 12px; font-weight: 300;
+      color: rgba(28,26,21,0.6);
+      letter-spacing: 0.08em;
+      line-height: 1.6;
+    }
+
+    .yamanashi-note {
+      margin-top: 20px;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 12px; font-weight: 300;
+      color: rgba(28,26,21,0.45);
+      letter-spacing: 0.08em;
+      line-height: 1.7;
+    }
+
+    /* ─────────────────────────────
+       ③ COMMITMENT — 私たちの宣言
+    ───────────────────────────── */
+    #commitment {
+      background: #2d4a26;
+      padding: 88px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    #commitment::before {
+      content: '';
+      position: absolute; top: -60px; left: -60px;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(184,160,90,0.12) 0%, transparent 70%);
+    }
+    #commitment::after {
+      content: '';
+      position: absolute; bottom: -40px; right: -40px;
+      width: 160px; height: 160px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(184,160,90,0.08) 0%, transparent 70%);
+    }
+    #commitment .container { position: relative; z-index: 1; }
+
+    .commitment-tag {
+      display: inline-block;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 10px; font-weight: 400;
+      letter-spacing: 0.32em;
+      color: rgba(220,195,130,0.75);
+      border: 1px solid rgba(220,195,130,0.3);
+      padding: 5px 12px; border-radius: 20px;
+      margin-bottom: 28px;
+    }
+    #commitment h2 {
+      font-size: 13px; font-weight: 300;
+      letter-spacing: 0.22em;
+      color: rgba(240,230,200,0.65);
+      line-height: 1.8;
+      margin-bottom: 24px;
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+    .commitment-main {
+      font-size: 26px; font-weight: 700;
+      line-height: 1.75; letter-spacing: 0.04em;
+      color: #fdf5e0;
+      margin-bottom: 32px;
+      position: relative;
+    }
+    .commitment-main::before {
+      content: '';
+      position: absolute; left: 0; top: -16px;
+      width: 28px; height: 2px;
+      background: #c8a845;
+    }
+    .commitment-bar {
+      width: 100%; height: 1px;
+      background: linear-gradient(to right, rgba(200,168,69,0.6), transparent);
+      margin: 28px 0;
+    }
+    .commitment-sub {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 13px; font-weight: 300;
+      line-height: 2.1; letter-spacing: 0.08em;
+      color: rgba(240,230,200,0.65);
+    }
+
+    /* ─────────────────────────────
+       ④ TURNING POINT
+    ───────────────────────────── */
+    #turning {
+      background: #faf7f2;
+      padding: 96px 0;
+      position: relative;
+    }
+    #turning .container { text-align: center; }
+
+    .turn-line {
+      width: 1px; height: 48px;
+      background: linear-gradient(to bottom, transparent, rgba(100,80,20,0.3), transparent);
+      margin: 0 auto 36px;
+    }
+    #turning h2 {
+      font-size: 24px; font-weight: 700;
+      line-height: 1.75; letter-spacing: 0.06em;
+      color: #1c1a15;
+      margin-bottom: 28px;
+    }
+    #turning p {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 15px; font-weight: 300;
+      line-height: 2.3; letter-spacing: 0.12em;
+      color: rgba(28,26,21,0.58);
+    }
+    .turn-line-bottom {
+      width: 1px; height: 48px;
+      background: linear-gradient(to bottom, rgba(100,80,20,0.3), transparent);
+      margin: 36px auto 0;
+    }
+
+    /* ─────────────────────────────
+       ⑤ BRAND STORY
+    ───────────────────────────── */
+    #story {
+      background: #f5f0e4;
+      padding: 80px 0 96px;
+      position: relative;
+    }
+    .story-top-line {
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(to right, transparent 0%, #c8a845 40%, #8b6914 60%, transparent 100%);
+    }
+    #story h2 {
+      font-size: 22px; font-weight: 700;
+      line-height: 1.65; letter-spacing: 0.05em;
+      color: #1c1a15;
+      margin-bottom: 36px;
+    }
+    .story-body { display: flex; flex-direction: column; gap: 26px; }
+    #story p {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 14px; font-weight: 400;
+      line-height: 2.1; color: rgba(28,26,21,0.75);
+    }
+    .story-keyword {
+      font-family: 'Noto Serif JP', serif !important;
+      font-size: 16px !important; font-weight: 700 !important;
+      color: #1c1a15 !important;
+      letter-spacing: 0.06em;
+      line-height: 2.0 !important;
+    }
+    .story-image {
+      width: 100%; height: 240px;
+      margin-top: 40px; border-radius: 6px;
+      overflow: hidden;
+    }
+    .story-image img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center;
+      filter: brightness(0.88) saturate(0.82);
+    }
+
+    /* ─────────────────────────────
+       ⑥ CYCLE VISUAL
+    ───────────────────────────── */
+    #cycle {
+      background: #2d4a26;
+      padding: 88px 0;
+      text-align: center;
+    }
+    .cycle-diagram {
+      position: relative;
+      width: 240px; height: 240px;
+      margin: 0 auto 40px;
+    }
+    .cycle-svg {
+      width: 240px; height: 240px;
+      animation: rotateSlow 20s linear infinite;
+    }
+    @keyframes rotateSlow {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    .cycle-center {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+    }
+    .cycle-node {
+      position: absolute;
+      display: flex; flex-direction: column;
+      align-items: center; gap: 5px;
+    }
+    .cycle-node .dot {
+      width: 7px; height: 7px;
+      border-radius: 50%; background: #c8a845;
+    }
+    .cycle-node .label {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 10px; letter-spacing: 0.18em;
+      color: rgba(240,230,200,0.55);
+      white-space: nowrap;
+    }
+    .cycle-node.top    { top: -16px; left: 50%; transform: translateX(-50%); }
+    .cycle-node.right  { right: -22px; top: 50%; transform: translateY(-50%); }
+    .cycle-node.bottom { bottom: -16px; left: 50%; transform: translateX(-50%); }
+    .cycle-node.left   { left: -22px; top: 50%; transform: translateY(-50%); }
+
+    #cycle h2 {
+      font-size: 22px; font-weight: 700;
+      letter-spacing: 0.06em; color: #fdf5e0;
+      margin-bottom: 14px;
+    }
+    .cycle-sub {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 12px; font-weight: 300;
+      letter-spacing: 0.22em;
+      color: rgba(240,230,200,0.45);
+    }
+
+    /* ─────────────────────────────
+       ⑦ SOCIAL CONNECTION
+    ───────────────────────────── */
+    #social {
+      position: relative;
+      height: 520px;
+      display: flex; align-items: center;
+      justify-content: center; overflow: hidden;
+    }
+    .social-bg {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        135deg,
+        #2d4a26 0%,
+        #3d5c2e 30%,
+        #1e3318 60%,
+        #0e1e0a 100%
+      );
+    }
+    .social-bg::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 70% 30%, rgba(139,105,20,0.25) 0%, transparent 55%),
+                  radial-gradient(ellipse at 30% 80%, rgba(60,90,40,0.3) 0%, transparent 50%);
+    }
+    .social-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(160deg,
+        rgba(30,48,22,0.55) 0%,
+        rgba(15,25,10,0.45) 100%
+      );
+    }
+    .social-content {
+      position: relative; z-index: 2;
+      text-align: center; padding: 0 24px;
+    }
+    #social h2 {
+      font-size: 22px; font-weight: 700;
+      line-height: 1.72; letter-spacing: 0.06em;
+      color: #fdf5e0; margin-bottom: 22px;
+    }
+    #social p {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 14px; font-weight: 300;
+      line-height: 2.1; letter-spacing: 0.08em;
+      color: rgba(253,245,224,0.75);
+    }
+    .tag-list {
+      display: flex; justify-content: center;
+      gap: 10px; margin-top: 30px;
+    }
+    .tag {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 10px; letter-spacing: 0.2em;
+      color: rgba(253,245,224,0.5);
+      border: 1px solid rgba(253,245,224,0.22);
+      padding: 5px 11px; border-radius: 20px;
+    }
+
+    /* ─────────────────────────────
+       ⑧ CLOSING
+    ───────────────────────────── */
+    #closing {
+      position: relative;
+      height: 620px;
+      display: flex; align-items: center;
+      justify-content: center; overflow: hidden;
+    }
+    .closing-bg {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        180deg,
+        #3d2e0e 0%,
+        #2a1f08 30%,
+        #1a1205 60%,
+        #0a0804 100%
+      );
+    }
+    .closing-bg::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 50% 35%, rgba(139,105,20,0.3) 0%, transparent 60%),
+                  radial-gradient(ellipse at 20% 80%, rgba(60,45,15,0.2) 0%, transparent 50%);
+    }
+    .closing-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(60,45,15,0.35) 0%,
+        rgba(30,22,8,0.62) 70%,
+        rgba(20,15,5,0.80) 100%
+      );
+    }
+    .closing-content {
+      position: relative; z-index: 2;
+      text-align: center; padding: 0 24px;
+    }
+    .closing-mark {
+      width: 28px; height: 2px;
+      background: rgba(200,168,69,0.8);
+      margin: 0 auto 30px;
+    }
+    #closing h2 {
+      font-size: 24px; font-weight: 700;
+      line-height: 1.85; letter-spacing: 0.06em;
+      color: #fdf5e0; margin-bottom: 22px;
+    }
+    .closing-sub {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 13px; font-weight: 300;
+      letter-spacing: 0.22em;
+      color: rgba(253,245,224,0.6);
+      line-height: 2.0;
+    }
+    .brand-name {
+      margin-top: 48px;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 11px; letter-spacing: 0.50em;
+      color: rgba(200,168,69,0.72);
+      text-transform: uppercase;
+    }
+
+    /* ─────────────────────────────
+       FOOTER
+    ───────────────────────────── */
+    footer {
+      background: #1c2b1a;
+      padding: 36px 24px; text-align: center;
+    }
+    .footer-logo {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 12px; letter-spacing: 0.48em;
+      color: rgba(240,230,200,0.35);
+      text-transform: uppercase; margin-bottom: 10px;
+    }
+    footer p {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 10px; letter-spacing: 0.15em;
+      color: rgba(240,230,200,0.2);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ① HERO ─────────────────────────── -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <p class="hero-label fade-in">ROOK — Sustainable Venison</p>
+
+      <h1 class="fade-in delay-1">
+        命を無駄に<br>しないという<br>選択
+      </h1>
+
+      <p class="hero-sub fade-in delay-2">
+        それは、健康と未来をつくる
+      </p>
+    </div>
+
+    <div class="scroll-hint fade-in delay-3">
+      <span>SCROLL</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+
+  <!-- ② PROBLEM — 山梨の現実 ─────────── -->
+  <section id="problem">
+    <div class="problem-image">
+      <img
+        src="images/deer.jpg"
+        alt="山梨の鹿"
+        loading="lazy"
+      >
+    </div>
+
+    <div class="container problem-text">
+      <p class="section-num fade-in">— 山梨の現実</p>
+
+      <h2 class="fade-in delay-1">
+        見過ごされてきた、<br>山梨の課題
+      </h2>
+
+      <p class="fade-in delay-2">
+        南アルプス・富士山・八ヶ岳に囲まれた山梨県。<br>
+        その豊かな自然の中でニホンジカの個体数は増加し、<br>
+        農地・森林への被害が年々深刻化しています。
+      </p>
+
+      <!-- 山梨データカード -->
+      <div class="yamanashi-data">
+        <div class="data-card fade-in delay-1">
+          <div class="data-num">約3,200万円</div>
+          <div class="data-label">農作物被害額（令和5年度）<br>ブドウ・モモをはじめ主要作物に甚大な被害</div>
+        </div>
+        <div class="data-card fade-in delay-2">
+          <div class="data-num">約11,700頭</div>
+          <div class="data-label">年間捕獲数（令和5年度）<br>そのほとんどが廃棄されているのが現状</div>
+        </div>
+        <div class="data-card fade-in delay-3">
+          <div class="data-num">増加傾向</div>
+          <div class="data-label">個体数・被害ともに拡大<br>山梨県は第二種特定鳥獣管理計画を策定</div>
+        </div>
+      </div>
+
+      <p class="yamanashi-note fade-in delay-4">
+        出典：山梨県農政部 野生鳥獣農作物被害状況調査（R5年度）
+      </p>
+    </div>
+  </section>
+
+
+  <!-- ③ COMMITMENT — 私たちの宣言 ──── -->
+  <section id="commitment">
+    <div class="container">
+      <span class="commitment-tag fade-in">OUR COMMITMENT</span>
+
+      <h2 class="fade-in delay-1">山梨の課題と向き合い続ける</h2>
+
+      <p class="commitment-main fade-in delay-2">
+        私たちは、<br>
+        この課題に<br>
+        取り組みます。
+      </p>
+
+      <div class="commitment-bar fade-in delay-3"></div>
+
+      <p class="commitment-sub fade-in delay-3">
+        廃棄されてきた命に、<br>
+        価値と意味を与えること。<br><br>
+        地域とともに、<br>
+        山梨の未来をつくること。<br><br>
+        それが、私たちの使命です。
+      </p>
+    </div>
+  </section>
+
+
+  <!-- ④ TURNING POINT ─────────────── -->
+  <section id="turning">
+    <div class="container">
+      <div class="turn-line fade-in"></div>
+
+      <h2 class="fade-in delay-1">
+        その命を、<br>どうするか。
+      </h2>
+
+      <p class="fade-in delay-2">
+        廃棄するのか。<br>
+        価値へ変えるのか。
+      </p>
+
+      <div class="turn-line-bottom fade-in delay-3"></div>
+    </div>
+  </section>
+
+
+  <!-- ⑤ BRAND STORY ──────────────── -->
+  <section id="story">
+    <div class="story-top-line"></div>
+    <div class="container">
+      <p class="section-num fade-in">— 私たちの考え方</p>
+
+      <h2 class="fade-in delay-1">
+        命を、最後まで<br>活かす
+      </h2>
+
+      <div class="story-body">
+        <p class="fade-in delay-1">
+          私たちは、<br>
+          その命を無駄にしない道を<br>
+          選びました。
+        </p>
+        <p class="fade-in delay-2">
+          ただ処理するのではなく、<br>
+          価値としてつなぐ。
+        </p>
+        <p class="story-keyword fade-in delay-2">
+          それは「消費」ではなく、<br>
+          「循環」という考え方。
+        </p>
+        <p class="fade-in delay-3">
+          一頭の鹿から得られるすべてを、<br>
+          食として、素材として、<br>
+          丁寧に扱う。<br><br>
+          その行為そのものが、<br>
+          山梨の自然への敬意であり、<br>
+          地域の未来への責任です。
+        </p>
+      </div>
+
+      <div class="story-image fade-in delay-2">
+        <img
+          src="images/meat.jpg"
+          alt="ニホンジカ鹿肉"
+          loading="lazy"
+        >
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ⑥ CYCLE VISUAL ─────────────── -->
+  <section id="cycle">
+    <div class="cycle-diagram fade-in">
+      <svg class="cycle-svg" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Outer dashed ring -->
+        <circle cx="120" cy="120" r="100"
+          stroke="rgba(200,168,69,0.2)"
+          stroke-width="1" stroke-dasharray="4 8"/>
+        <!-- Inner solid ring -->
+        <circle cx="120" cy="120" r="74"
+          stroke="rgba(200,168,69,0.12)"
+          stroke-width="1"/>
+        <!-- Arc segments -->
+        <path d="M120,46 A74,74 0 0,1 194,120"
+          stroke="rgba(200,168,69,0.7)" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M194,120 A74,74 0 0,1 120,194"
+          stroke="rgba(200,168,69,0.4)" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M120,194 A74,74 0 0,1 46,120"
+          stroke="rgba(200,168,69,0.6)" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M46,120 A74,74 0 0,1 120,46"
+          stroke="rgba(200,168,69,0.25)" stroke-width="1.5" stroke-linecap="round"/>
+        <!-- Node dots -->
+        <circle cx="120" cy="46"  r="3" fill="#c8a845" opacity="0.85"/>
+        <circle cx="194" cy="120" r="3" fill="#c8a845" opacity="0.55"/>
+        <circle cx="120" cy="194" r="3" fill="#c8a845" opacity="0.75"/>
+        <circle cx="46"  cy="120" r="3" fill="#c8a845" opacity="0.42"/>
+      </svg>
+
+      <!-- Deer antler center icon -->
+      <div class="cycle-center">
+        <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M22 34 L22 20" stroke="rgba(253,245,224,0.75)" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M22 24 L16 17 L14 13" stroke="rgba(253,245,224,0.75)" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M22 24 L28 17 L30 13" stroke="rgba(253,245,224,0.75)" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M14 13 L12 10" stroke="rgba(253,245,224,0.75)" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M14 13 L16 10" stroke="rgba(253,245,224,0.75)" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M30 13 L32 10" stroke="rgba(253,245,224,0.75)" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M30 13 L28 10" stroke="rgba(253,245,224,0.75)" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <div class="cycle-node top">
+        <div class="dot"></div><div class="label">自然</div>
+      </div>
+      <div class="cycle-node right">
+        <div class="dot"></div><div class="label">命</div>
+      </div>
+      <div class="cycle-node bottom">
+        <div class="dot"></div><div class="label">食卓</div>
+      </div>
+      <div class="cycle-node left">
+        <div class="dot"></div><div class="label">循環</div>
+      </div>
+    </div>
+
+    <h2 class="fade-in delay-1">命は、途切れない。</h2>
+    <p class="cycle-sub fade-in delay-2">一頭丸ごと活かす思想</p>
+  </section>
+
+
+  <!-- ⑦ SOCIAL CONNECTION ─────────── -->
+  <section id="social">
+    <div class="social-bg"></div>
+    <div class="social-overlay"></div>
+
+    <div class="social-content">
+      <p class="section-num fade-in" style="color:rgba(253,245,224,0.4);">— 社会とのつながり</p>
+
+      <h2 class="fade-in delay-1">
+        この選択が、<br>社会を変える
+      </h2>
+
+      <p class="fade-in delay-2">
+        環境、地域、未来。<br>
+        すべてにつながっている。
+      </p>
+
+      <div class="tag-list fade-in delay-3">
+        <span class="tag">山梨の自然</span>
+        <span class="tag">地域共生</span>
+        <span class="tag">循環型社会</span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ⑧ CLOSING ─────────────────── -->
+  <section id="closing">
+    <div class="closing-bg"></div>
+    <div class="closing-overlay"></div>
+
+    <div class="closing-content">
+      <div class="closing-mark fade-in"></div>
+
+      <h2 class="fade-in delay-1">
+        食べることは、<br>命と向き合う<br>こと。
+      </h2>
+
+      <p class="closing-sub fade-in delay-2">
+        その選択に、意味を。
+      </p>
+
+      <p class="brand-name fade-in delay-3">ROOK</p>
+    </div>
+  </section>
+
+
+  <!-- FOOTER ─────────────────────── -->
+  <footer>
+    <p class="footer-logo">ROOK</p>
+    <p>Sustainable Venison — Yamanashi, Japan</p>
+  </footer>
+
+
+  <!-- ─────────────────────────────
+       SCROLL ANIMATION
+  ───────────────────────────── -->
+  <script>
+    // Hero ken-burns
+    window.addEventListener('load', () => {
+      document.getElementById('hero').classList.add('loaded');
+    });
+
+    // Fade-in observer
+    const fadeEls = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -32px 0px' });
+
+    fadeEls.forEach(el => {
+      // Hero要素は即時表示
+      if (el.closest('#hero')) {
+        setTimeout(() => el.classList.add('visible'), 300);
+      } else {
+        observer.observe(el);
+      }
+    });
+  </script>
+
+</body>
+</html>
