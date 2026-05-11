@@ -2,8 +2,8 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-  <title>ROOK | 愛犬に、本物の命を。</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nagomi Resort | 愛犬に、本物の命を。</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
@@ -20,7 +20,7 @@
       font-family: 'Noto Sans JP', sans-serif;
       background: #fdfaf4;
       color: #1a1710;
-      width: 375px;
+      max-width: 100%;
       margin: 0 auto;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
@@ -562,6 +562,171 @@
       font-size: 10px; letter-spacing: 0.15em;
       color: rgba(245,235,210,0.45);
     }
+
+
+    /* Problem image full-bleed on mobile */
+    @media (max-width: 599px) {
+      #problem .container {
+        width: 100%;
+        padding: 0;
+      }
+      .problem-image {
+        width: 100%;
+        border-radius: 0;
+      }
+      .problem-text {
+        width: 327px;
+        margin: 0 auto;
+        padding-top: 40px;
+      }
+    }
+    /* ─────────────────────────────
+       RESPONSIVE — TABLET & PC
+    ───────────────────────────── */
+
+    /* Tablet: 600px+ */
+    @media (min-width: 600px) {
+      body { max-width: 100%; }
+
+      .container { width: 88%; max-width: 900px; margin: 0 auto; }
+
+      /* Hero */
+      #hero { min-height: 600px; }
+      #hero h1 { font-size: 42px; }
+      .hero-sub { font-size: 17px; }
+      .hero-label { font-size: 12px; }
+
+      /* Problem */
+      .problem-image { height: 420px; width: 100%; }
+      #problem h2 { font-size: 28px; }
+      #problem p { font-size: 16px; }
+      .data-card .data-num { font-size: 28px; }
+      .yamanashi-data { flex-direction: row; flex-wrap: wrap; gap: 16px; }
+      .data-card { flex: 1; min-width: 200px; }
+
+      /* Commitment */
+      .commitment-main { font-size: 34px; }
+      #commitment h2 { font-size: 16px; }
+      .commitment-sub { font-size: 16px; }
+
+      /* Turning */
+      #turning h2 { font-size: 32px; }
+      #turning p { font-size: 18px; }
+
+      /* Story */
+      #story h2 { font-size: 28px; }
+      #story p { font-size: 16px; }
+      .story-image { height: 320px; }
+
+      /* Cycle */
+      .cycle-diagram { width: 300px; height: 300px; }
+      .cycle-svg { width: 300px; height: 300px; }
+      #cycle h2 { font-size: 28px; }
+
+      /* Social */
+      #social { height: 560px; }
+      #social h2 { font-size: 28px; }
+      #social p { font-size: 16px; }
+
+      /* Closing */
+      #closing { height: 660px; }
+      #closing h2 { font-size: 32px; }
+      .closing-sub { font-size: 17px; }
+    }
+
+    /* PC: 900px+ */
+    @media (min-width: 900px) {
+      .container { width: 80%; max-width: 1100px; }
+
+      /* Hero — full bleed, centered large text */
+      #hero { min-height: 100vh; }
+      #hero h1 { font-size: 56px; line-height: 1.55; }
+      .hero-sub { font-size: 20px; letter-spacing: 0.18em; }
+      .hero-label { font-size: 13px; margin-bottom: 32px; }
+
+      /* Problem — 2 column: image left, text right */
+      #problem { padding-bottom: 120px; }
+      .problem-inner {
+        display: flex;
+        align-items: flex-start;
+        gap: 60px;
+      }
+      .problem-image {
+        width: 480px;
+        height: 520px;
+        flex-shrink: 0;
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      .problem-image::after { display: none; }
+      .problem-text {
+        padding-top: 20px;
+        flex: 1;
+      }
+      #problem h2 { font-size: 32px; }
+      #problem p { font-size: 16px; }
+      .yamanashi-data { flex-direction: column; }
+      .data-card { min-width: unset; }
+
+      /* Commitment */
+      #commitment { padding: 120px 0; }
+      .commitment-main { font-size: 42px; }
+      #commitment h2 { font-size: 18px; }
+      .commitment-sub { font-size: 17px; }
+
+      /* Turning */
+      #turning { padding: 120px 0; }
+      #turning h2 { font-size: 40px; }
+      #turning p { font-size: 20px; }
+
+      /* Story — 2 column: text left, image right */
+      #story { padding: 100px 0 120px; }
+      .story-inner {
+        display: flex;
+        align-items: flex-start;
+        gap: 60px;
+      }
+      .story-left { flex: 1; }
+      .story-image {
+        width: 420px;
+        height: 480px;
+        flex-shrink: 0;
+        margin-top: 0;
+        border-radius: 8px;
+        align-self: flex-start;
+        position: sticky;
+        top: 40px;
+      }
+      #story h2 { font-size: 32px; }
+      #story p { font-size: 16px; }
+
+      /* Cycle */
+      #cycle { padding: 120px 0; }
+      .cycle-diagram { width: 340px; height: 340px; }
+      .cycle-svg { width: 340px; height: 340px; }
+      #cycle h2 { font-size: 32px; }
+      .cycle-sub { font-size: 15px; }
+
+      /* Social */
+      #social { height: 620px; }
+      #social h2 { font-size: 36px; }
+      #social p { font-size: 18px; }
+      .tag { font-size: 12px; padding: 7px 16px; }
+
+      /* Closing */
+      #closing { height: 720px; }
+      #closing h2 { font-size: 42px; line-height: 1.75; }
+      .closing-sub { font-size: 18px; }
+      .brand-name { font-size: 13px; }
+    }
+
+    /* Wide: 1200px+ */
+    @media (min-width: 1200px) {
+      .container { max-width: 1200px; }
+      #hero h1 { font-size: 64px; }
+      .commitment-main { font-size: 48px; }
+      #turning h2 { font-size: 48px; }
+    }
   </style>
 </head>
 <body>
@@ -572,7 +737,7 @@
     <div class="hero-overlay"></div>
 
     <div class="hero-content">
-      <p class="hero-label fade-in">ROOK — Premium Dog Food / Yamanashi</p>
+      <p class="hero-label fade-in">Nagomi Resort — Premium Dog Food / Yamanashi</p>
 
       <h1 class="fade-in delay-1">
         愛犬に、<br>本物の命を<br>届けたい。
@@ -592,6 +757,8 @@
 
   <!-- ② PROBLEM — 山梨の現実 ─────────── -->
   <section id="problem">
+    <div class="container">
+    <div class="problem-inner">
     <div class="problem-image">
       <img
         src="images/deer.jpg"
@@ -600,7 +767,7 @@
       >
     </div>
 
-    <div class="container problem-text">
+    <div class="problem-text">
       <p class="section-num fade-in">— なぜ山梨の鹿なのか</p>
 
       <h2 class="fade-in delay-1">
@@ -633,7 +800,9 @@
       <p class="yamanashi-note fade-in delay-4">
         出典：山梨県農政部 野生鳥獣農作物被害状況調査（R5年度）
       </p>
-    </div>
+    </div><!-- /.problem-text -->
+    </div><!-- /.problem-inner -->
+    </div><!-- container -->
   </section>
 
 
@@ -687,7 +856,9 @@
   <section id="story">
     <div class="story-top-line"></div>
     <div class="container">
-      <p class="section-num fade-in">— ROOKのこだわり</p>
+      <div class="story-inner">
+        <div class="story-left">
+      <p class="section-num fade-in">— Nagomi Resortのこだわり</p>
 
       <h2 class="fade-in delay-1">
         一頭の鹿から、<br>すべてを活かす
@@ -695,7 +866,7 @@
 
       <div class="story-body">
         <p class="fade-in delay-1">
-          ROOKは、山梨産ニホンジカを<br>
+          Nagomi Resortは、山梨産ニホンジカを<br>
           一頭丸ごと活用します。<br>
           肉はもちろん、内臓も骨も。
         </p>
@@ -718,14 +889,15 @@
         </p>
       </div>
 
+        </div><!-- /.story-left -->
       <div class="story-image fade-in delay-2">
         <img
           src="images/meat.jpg"
           alt="ニホンジカ鹿肉"
           loading="lazy"
         >
-      </div>
-    </div>
+      </div><!-- /.story-inner close -->
+    </div><!-- container -->
   </section>
 
 
@@ -832,14 +1004,14 @@
         本物の命を、本物の愛情で。
       </p>
 
-      <p class="brand-name fade-in delay-3">ROOK</p>
+      <p class="brand-name fade-in delay-3">Nagomi Resort</p>
     </div>
   </section>
 
 
   <!-- FOOTER ─────────────────────── -->
   <footer>
-    <p class="footer-logo">ROOK</p>
+    <p class="footer-logo">Nagomi Resort</p>
     <p>Premium Dog Food — Yamanashi Venison</p>
   </footer>
 
